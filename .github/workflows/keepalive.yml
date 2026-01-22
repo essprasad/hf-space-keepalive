@@ -1,0 +1,14 @@
+name: Hugging Face Space Keep Alive
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"   # every 12 hours
+  workflow_dispatch:        # allows manual test run
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping HF Space health endpoint
+        run: |
+          curl -L https://essprasad-ct-chat-v2.hf.space/health
