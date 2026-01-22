@@ -11,4 +11,9 @@ jobs:
     steps:
       - name: Ping HF Space health endpoint
         run: |
-          curl -L https://essprasad-ct-chat-v2.hf.space/health
+          for i in 1 2 3; do
+            curl -f -L https://essprasad-ct-chat-v2.hf.space/health && exit 0
+            sleep 10
+          done
+          exit 1
+
